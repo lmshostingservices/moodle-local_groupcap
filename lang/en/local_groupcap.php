@@ -1,0 +1,28 @@
+<?php
+/**
+ * Group Membership Limit - Language strings
+ *
+ * @package    local_groupcap
+ * @copyright  2026 AI Grader
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+$string['pluginname'] = 'Group Membership Limit';
+$string['maxmembers'] = 'Maximum members (0 = unlimited)';
+$string['maxmembers_help'] = 'Set the maximum number of students allowed in this group.';
+$string['groupfull'] = 'This group is full. Maximum allowed members: {$a}.';
+$string['privacy:metadata'] = 'The Group Membership Limit plugin does not store any personal data.';
+
+$string['unlock_required'] = 'This plugin requires 1000 AI credits to unlock. Please visit your AI Grader dashboard at lms-labs.com to unlock this plugin.';
+$string['plugin_locked'] = 'Plugin Locked';
+$string['plugin_unlocked'] = 'Plugin Active';
+
+$string['apicredentials'] = 'API Credentials';
+$string['apicredentials_desc'] = 'Enter your AI Grader credentials to enable plugin unlock verification. These credentials are available from your AI Grader dashboard at lms-labs.com.';
+$string['siteid'] = 'Site ID';
+$string['siteid_desc'] = 'Your unique Site ID from the AI Grader dashboard.';
+$string['apikey'] = 'API Key';
+$string['apikey_desc'] = 'Your API Key from the AI Grader dashboard.';
+$string['centralconfig_fallback'] = '(Fallback - Central Config takes priority if installed)';
