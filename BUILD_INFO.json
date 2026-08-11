@@ -1,9 +1,9 @@
 {
   "component": "local_groupcap",
-  "version": "1.0.8",
-  "numeric_version": "2026041000108",
-  "build_id": "a7b8c9d0e1f20007",
-  "build_timestamp": "2026-04-10T00:00:00.000Z",
+  "version": "1.0.13",
+  "numeric_version": "2026072300",
+  "build_id": "36c0d64384e9aed1",
+  "build_timestamp": "2026-08-11T00:00:00.000Z",
   "folder": "local_groupcap",
-  "verification": "curl-fix-moodle-curl-class-v1.0.8"
+  "verification": "10digit-migration-1.0.13"
 }
