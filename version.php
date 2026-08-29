@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_groupcap';
-$plugin->version   = 2026072300;
+$plugin->version   = 2026082901;
 $plugin->requires  = 2022041900;
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.0.13'; // FIX: unlock_verifier no longer caches negative results — unlock is picked up immediately on next page load after payment. Added permanent DB flag so once unlocked it never hits the API again. No DB schema changes.
+$plugin->release   = '1.0.14'; // RELEASE RECOVERY: Republished the reviewed authoritative source under a new immutable tag because the historical tag contained a different source tree. No functional changes.
