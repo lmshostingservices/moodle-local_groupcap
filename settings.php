@@ -29,8 +29,7 @@ if ($hassiteconfig) {
     if (class_exists('\local_groupcap\unlock_verifier')) {
         if (!\local_groupcap\unlock_verifier::is_unlocked()) {
             $islocked = true;
-            // Pipeline-ignore: PARAM_RAW, the section name is only compared to a fixed string.
-            $currentsection = optional_param('section', '', PARAM_RAW);
+            $currentsection = optional_param('section', '', PARAM_ALPHANUMEXT);
             if ($currentsection === 'local_groupcap') {
                 \core\notification::warning(get_string('unlock_required', 'local_groupcap'));
             }

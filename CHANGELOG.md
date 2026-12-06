@@ -1,3 +1,9 @@
+## [v1.0.16] - 2026-12-06
+
+### Changed
+- Settings page: the section parameter is now read as a plain identifier (PARAM_ALPHANUMEXT)
+  instead of raw text. No change to how the plugin works.
+
 ## [v1.0.15] - 2026-12-06
 
 ### Fixed
