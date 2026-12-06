@@ -22,24 +22,22 @@ define(['jquery', 'core/ajax'], function($, Ajax) {
         }
 
         var fieldHtml =
-            '<fieldset class="clearfix collapsible" id="id_groupcapheader">' +
-            '<legend class="ftoggler">' +
-            '<a href="#" class="fheader" role="button" aria-controls="id_groupcapheader" aria-expanded="true">' +
-            'Group Membership Limit</a></legend>' +
-            '<div class="fcontainer clearfix">' +
-            '<div class="form-group row fitem">' +
-            '<div class="col-md-3 col-form-label d-flex pb-0 pr-md-0">' +
+            '<fieldset class="clearfix" id="id_groupcapheader">' +
+            '<legend class="h3 mt-3 mb-3">Group Membership Limit</legend>' +
+            '<div class="mb-3 form-group row fitem" id="fitem_id_groupcap_maxmembers">' +
+            '<div class="col-md-3 col-form-label d-flex pb-0 pe-md-0 pr-md-0">' +
             '<label class="d-inline word-break" for="id_groupcap_maxmembers">' +
             'Maximum members (0 = unlimited)</label></div>' +
-            '<div class="col-md-9 form-inline align-items-start felement" data-fieldtype="text">' +
-            '<input type="text" class="form-control" name="groupcap_maxmembers" ' +
-            'id="id_groupcap_maxmembers" value="' + currentMax + '" size="10">' +
+            '<div class="col-md-9 d-flex flex-wrap align-items-start felement" data-fieldtype="text">' +
+            '<input type="number" min="0" step="1" class="form-control" name="groupcap_maxmembers" ' +
+            'id="id_groupcap_maxmembers" value="' + (parseInt(currentMax, 10) || 0) + '" style="max-width: 10rem;">' +
             '<div class="form-control-feedback invalid-feedback" id="id_error_groupcap_maxmembers"></div>' +
-            '</div></div></div></fieldset>';
+            '</div></div></fieldset>';
 
-        var submitBtns = form.find('#fgroup_id_buttonar, .form-group .btn-primary[type="submit"]').closest('.form-group, fieldset');
-        if (submitBtns.length) {
-            submitBtns.first().before(fieldHtml);
+        // Place the field just above the Save changes / Cancel buttons.
+        var buttons = form.find('#fgroup_id_buttonar');
+        if (buttons.length) {
+            buttons.first().before(fieldHtml);
         } else {
             form.append(fieldHtml);
         }

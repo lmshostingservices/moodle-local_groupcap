@@ -25,7 +25,6 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($hassiteconfig) {
-
     $islocked = false;
     if (class_exists('\local_groupcap\unlock_verifier')) {
         if (!\local_groupcap\unlock_verifier::is_unlocked()) {

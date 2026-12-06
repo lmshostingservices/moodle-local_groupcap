@@ -66,6 +66,16 @@ class observer {
             self::$removing = true;
             groups_remove_member($groupid, $userid);
             self::$removing = false;
+
+            // Tell whoever made the change why the person was not added.
+            if (!CLI_SCRIPT && !AJAX_SCRIPT) {
+                $groupname = format_string($DB->get_field('groups', 'name', ['id' => $groupid]));
+                \core\notification::warning(get_string('groupfullnotadded', 'local_groupcap', (object)[
+                    'user' => fullname(\core_user::get_user($userid)),
+                    'group' => $groupname,
+                    'max' => (int)$cap->maxmembers,
+                ]));
+            }
         }
     }
 
