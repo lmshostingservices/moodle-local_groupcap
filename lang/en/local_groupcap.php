@@ -37,7 +37,6 @@ $string['plugin_locked'] = 'Plugin Locked';
 $string['plugin_unlocked'] = 'Plugin Active';
 $string['pluginname'] = 'Group Membership Limit';
 $string['privacy:metadata'] = 'The Group Membership Limit plugin does not store any personal data.';
-
 $string['siteid'] = 'Site ID';
 $string['siteid_desc'] = 'Your unique Site ID from the AI Grader dashboard.';
 $string['unlock_required'] = 'This plugin requires 1000 AI credits to unlock. Please visit your AI Grader dashboard at lms-labs.com to unlock this plugin.';

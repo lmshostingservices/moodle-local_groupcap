@@ -5,6 +5,9 @@
 - When a full group rejects a new member, the person making the change now sees a clear warning instead of the member silently not appearing.
 - Maximum members is a number field (0 = unlimited).
 
+### Changed
+- Moodle Plugin CI now runs on GitHub (Moodle 4.5, 5.2 and 5.3), and Moodle's code checker passes with no errors or warnings: missing code comments added and language strings sorted (no text changed). Nothing to do after upgrading.
+
 ## [v1.0.14] - 2026-08-29
 
 ### Changed

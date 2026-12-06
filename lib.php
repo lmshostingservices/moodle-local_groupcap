@@ -22,8 +22,6 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Check if the plugin is unlocked via credit verification.
  *
@@ -79,6 +77,8 @@ function local_groupcap_before_footer() {
 /**
  * BLOCK self-enrol with group key if full.
  * Only enforces if the plugin is unlocked.
+ * @param \stdClass $instance
+ * @param int $userid
  */
 function local_groupcap_pre_user_enrolment(\stdClass $instance, int $userid): void {
     global $DB;

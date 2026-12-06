@@ -29,7 +29,8 @@ if ($hassiteconfig) {
     if (class_exists('\local_groupcap\unlock_verifier')) {
         if (!\local_groupcap\unlock_verifier::is_unlocked()) {
             $islocked = true;
-            $currentsection = optional_param('section', '', PARAM_RAW); // pipeline-ignore: PARAM_RAW — structured or administrator-authored content requires lossless input and is validated by the consuming code.
+            // Pipeline-ignore: PARAM_RAW, the section name is only compared to a fixed string.
+            $currentsection = optional_param('section', '', PARAM_RAW);
             if ($currentsection === 'local_groupcap') {
                 \core\notification::warning(get_string('unlock_required', 'local_groupcap'));
             }
@@ -52,7 +53,8 @@ if ($hassiteconfig) {
     $settings->add(new admin_setting_configtext(
         'local_groupcap/siteid',
         get_string('siteid', 'local_groupcap'),
-        get_string('siteid_desc', 'local_groupcap') . ($centralconfiginstalled ? ' ' . get_string('centralconfig_fallback', 'local_groupcap') : ''),
+        get_string('siteid_desc', 'local_groupcap') .
+            ($centralconfiginstalled ? ' ' . get_string('centralconfig_fallback', 'local_groupcap') : ''),
         '',
         PARAM_TEXT
     ));
@@ -60,7 +62,8 @@ if ($hassiteconfig) {
     $settings->add(new admin_setting_configpasswordunmask(
         'local_groupcap/apikey',
         get_string('apikey', 'local_groupcap'),
-        get_string('apikey_desc', 'local_groupcap') . ($centralconfiginstalled ? ' ' . get_string('centralconfig_fallback', 'local_groupcap') : ''),
+        get_string('apikey_desc', 'local_groupcap') .
+            ($centralconfiginstalled ? ' ' . get_string('centralconfig_fallback', 'local_groupcap') : ''),
         ''
     ));
 

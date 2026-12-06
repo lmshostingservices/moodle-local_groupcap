@@ -24,9 +24,15 @@
 
 namespace local_groupcap;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Observer.
+ *
+ * @package    local_groupcap
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class observer {
+    /** @var bool Removing. */
     private static bool $removing = false;
 
     /**
@@ -41,6 +47,7 @@ class observer {
 
     /**
      * After a member is added, check if group is over limit and remove if so.
+     * @param \core\event\group_member_added $event
      */
     public static function group_member_added(\core\event\group_member_added $event): void {
         global $DB;
@@ -81,6 +88,7 @@ class observer {
 
     /**
      * When a group is created, save maxmembers from POST if present.
+     * @param \core\event\group_created $event
      */
     public static function group_created(\core\event\group_created $event): void {
         if (!self::is_unlocked()) {
@@ -92,6 +100,7 @@ class observer {
 
     /**
      * When a group is updated, save maxmembers from POST if present.
+     * @param \core\event\group_updated $event
      */
     public static function group_updated(\core\event\group_updated $event): void {
         if (!self::is_unlocked()) {
@@ -103,6 +112,7 @@ class observer {
 
     /**
      * Read groupcap_maxmembers from POST data and persist it.
+     * @param int $groupid
      */
     private static function save_from_post(int $groupid): void {
         global $DB;

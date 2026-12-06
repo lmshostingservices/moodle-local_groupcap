@@ -19,7 +19,7 @@
  *
  * @package    local_groupcap
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace local_groupcap;
@@ -28,13 +28,28 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir . '/externallib.php');
 
+/**
+ * External.
+ *
+ * @package    local_groupcap
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class external extends \external_api {
+    /**
+     * Get max members parameters.
+     */
     public static function get_max_members_parameters() {
         return new \external_function_parameters([
             'groupid' => new \external_value(PARAM_INT, 'Group ID'),
         ]);
     }
 
+    /**
+     * Get max members.
+     *
+     * @param mixed $groupid
+     */
     public static function get_max_members($groupid) {
         global $DB;
 
@@ -51,12 +66,18 @@ class external extends \external_api {
         return ['maxmembers' => $record ? (int)$record->maxmembers : 0];
     }
 
+    /**
+     * Get max members returns.
+     */
     public static function get_max_members_returns() {
         return new \external_single_structure([
             'maxmembers' => new \external_value(PARAM_INT, 'Maximum members'),
         ]);
     }
 
+    /**
+     * Set max members parameters.
+     */
     public static function set_max_members_parameters() {
         return new \external_function_parameters([
             'groupid' => new \external_value(PARAM_INT, 'Group ID'),
@@ -64,6 +85,12 @@ class external extends \external_api {
         ]);
     }
 
+    /**
+     * Set max members.
+     *
+     * @param mixed $groupid
+     * @param mixed $maxmembers
+     */
     public static function set_max_members($groupid, $maxmembers) {
         global $DB;
 
@@ -96,6 +123,9 @@ class external extends \external_api {
         return ['success' => true];
     }
 
+    /**
+     * Set max members returns.
+     */
     public static function set_max_members_returns() {
         return new \external_single_structure([
             'success' => new \external_value(PARAM_BOOL, 'Whether save succeeded'),
