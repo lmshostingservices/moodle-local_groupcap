@@ -51,7 +51,7 @@ define(['jquery', 'core/ajax'], function($, Ajax) {
                 if (gid > 0) {
                     Ajax.call([{
                         methodname: 'local_groupcap_get_max_members',
-                        args: { groupid: gid },
+                        args: {groupid: gid},
                         done: function(response) {
                             injectField(response.maxmembers || 0);
                         },
